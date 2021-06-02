@@ -17,7 +17,7 @@
     - [patterns.txt](#patternstxt-1)
     - [genomes.txt](#genomestxt)
   - [Step 1 **COmbine**: motifs detection and metaPattern identification](#step-1-combine-motifs-detection-and-metapattern-identification)
-    - [Step 1.1 : run FuzzPro on genomes](#step-11-run-fuzzpro-on-genomes)
+    - [Step 1.1 : run FuzzPro on genomes](i#step-11--run-fuzzpro-on-genomes)
     - [Step 1.2 : convert FuzzPro results to tsv](#step-12-convert-fuzzpro-results-to-tsv)
     - [Step 1.3 : Convert Genomes fasta files to tsv](#step-13-convert-genomes-fasta-files-to-tsv)
     - [Step 1.4 : global pattern identification](#step-14-global-pattern-identification)
@@ -143,7 +143,7 @@ File describing all genomes in which patterns and the metapattern will be search
 
 ### Step 1 **COmbine**: motifs detection and metaPattern identification 
 
- #### Step 1.1 : run FuzzPro on genomes
+ #### Step 1.1: run FuzzPro on genomes
 
 This step launch FuzzPro to identify each pattern (defined in `patterns.txt`) in each genome (defined in `genomes.txt`)
 
@@ -165,7 +165,7 @@ Output files are located in `fuzzPro_folder`, with the folowing nomenclature :
 
 ##### Prerequises :
 
- #### Step 1.2 : convert FuzzPro results to tsv 
+ #### Step 1.2: convert FuzzPro results to tsv 
 
 This step will convert FuzzPro results in EMBOSS SeqTable format to custom tsv files. These tabulate files will contain only informations needed for next step in a more convenient format to manipulate.
 
@@ -198,7 +198,7 @@ Results files contains one line per pattern hit per genome. Each line is structu
 - **observed_seq**: observed pattern sequence
 - **code**: pattern code
 
- ### Step 1.3 : Convert Genomes fasta files to tsv 
+ ### Step 1.3: Convert Genomes fasta files to tsv 
 
 This step will convert genome fasta files in tabulate format.
 
@@ -222,7 +222,7 @@ Results files contains one line per genome sequence. Each line is structured in 
 - **Raw annotation** : Sequence annotation : all informations found after the first space in the fasta header of the sequence.
 - **Sequence** : Sequence
 
- #### Step 1.4 : global pattern identification
+ #### Step 1.4: global pattern identification
 
 This step will combine positions of each pattern to **identify the global pattern** on each genomes sequences. All sequences which carry at least one individual pattern to report will be reported.
 
@@ -255,7 +255,7 @@ Results files contains one line per reported genome sequence. Each line is struc
 - **one column foreach pattern**, with pattern name as header and containing all patterns locations descibed as folow : {observed_pattern_sequence_1}:{start}-{stop}, {observed_pattern_sequence_2}:{start}-{stop}, etc... 
 - **sequence** : gene/proteine sequence
 
-### Step 2 **COmpare** : Sequences clustering and MSA creation
+### Step 2 **COmpare**: Sequences clustering and MSA creation
 
  #### Step 2.1: step2.1_run_clustering.sh
 
@@ -289,7 +289,7 @@ Folowing options ca be modified in `config.txt` configuration file :
 - Results of clustal omega alignments in `$results_clustal` :
     - One MSA alignement file `MMSEQ_cluster_ident-${min_seq_id}_${cluster_id}.clustalo` in clustal format for each cluster contaning more than 1 sequence.
 
- #### Step 2.2 : Run mview
+ #### Step 2.2: Run mview
 
 This step will convert MSA originaly in clustal format to html files with colorized pattern locations.
 
@@ -312,9 +312,9 @@ Folowing options can be modified in `config.txt` configuration file :
     - One MSA alignement file `MMSEQ_cluster_ident-${min_seq_id}_${cluster_id}.html` in html format for each cluster contaning more than 1 sequence.
 
 
-### Step 3 **Show** : create global results file
+### Step 3 **Show**: create global results file
  
- ### Step 3.1 : Add clusters infos to global results file
+ ### Step 3.1: Add clusters infos to global results file
 
 This step will some global resume file containing all informations from previous steps. It will also assign a new id to each cluster and renames clusters files according to these new id.
 
