@@ -17,7 +17,7 @@
     - [patterns.txt](#patternstxt-1)
     - [genomes.txt](#genomestxt)
   - [Step 1 **COmbine**: motifs detection and metaPattern identification](#step-1-combine-motifs-detection-and-metapattern-identification)
-    - [Step 1.1 : run FuzzPro on genomes](i#step-11-run-fuzzpro-on-genomes)
+    - [Step 1.1 : run FuzzPro on genomes](#step-11-run-fuzzpro-on-genomes)
     - [Step 1.2 : convert FuzzPro results to tsv](#step-12-convert-fuzzpro-results-to-tsv)
     - [Step 1.3 : Convert Genomes fasta files to tsv](#step-13-convert-genomes-fasta-files-to-tsv)
     - [Step 1.4 : global pattern identification](#step-14-global-pattern-identification)
