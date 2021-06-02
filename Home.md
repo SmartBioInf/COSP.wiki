@@ -44,18 +44,18 @@ Clone the COSP github repository:
 `git clone https://github.com/SmartBioInf/COSP.git`
 
 Install the folowing dependencies :  
-- [EMBOSS](http://emboss.open-bio.org/) (Software suite containing FuzzPro), then specify the location of the FuzzPro binary file `fuzzPro_bin` in the configuration file `conf/config.txt`
-- [MMSEQ2](https://github.com/soedinglab/mmseqs2/wiki#install-mmseqs2-for-linux) using conda, then specify the name of the MMSEQ2 conda env `condaEnvMMseq` in the configuration file `conf/config.txt`
-- [clustalo](https://anaconda.org/biobuilds/clustalomega) using bioconda, then specify the name of the clustalo conda env `condaEnvMMseq` in the configuration file `conf/config.txt`
-- [MView](http://desmid.github.io/mview/), then specify the location of the mview binary file `mview_bin` in the configuration file `conf/config.txt`
+- [EMBOSS](http://emboss.open-bio.org/) (Software suite containing FuzzPro), then specify the location of the FuzzPro binary file `fuzzPro_bin` in the configuration file [`conf/config.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/config.txt)
+- [MMSEQ2](https://github.com/soedinglab/mmseqs2/wiki#install-mmseqs2-for-linux) using conda, then specify the name of the MMSEQ2 conda env `condaEnvMMseq` in the configuration file [`conf/config.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/config.txt)
+- [clustalo](https://anaconda.org/biobuilds/clustalomega) using bioconda, then specify the name of the clustalo conda env `condaEnvMMseq` in the configuration file [`conf/config.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/config.txt)
+- [MView](http://desmid.github.io/mview/), then specify the location of the mview binary file `mview_bin` in the configuration file [`conf/config.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/config.txt)
 
 ## Getting started :
 
 ### 1. Describe motifs and metaPattern
 
-Edit the file [`conf/patterns.txt`](#patternstxt) to describe the individuals motifs which contitute the researched metaPattern. 
+Edit the file [`conf/patterns.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/patterns.txt) to describe the individuals motifs which contitute the researched metaPattern. 
 
-In the file [`conf/config.txt`](#configtxt) :
+In the file [`conf/config.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/config.txt) :
 
 - Specifiy the metaPattern `GlobalPattern` to describe global pattern using the OneCode letter of each motif composing the metaPattern.
 - Specify the `patternsToReport` using the OneCode letter of motifs. Sequences containing one of theses motifs will be reported in results files and displayed in results interface.
@@ -63,7 +63,7 @@ In the file [`conf/config.txt`](#configtxt) :
 #### Exemple:
 This exemple describe the definition of the BVMO type 1 metaPattern.
 
-##### patterns.txt 
+##### [`conf/patterns.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/patterns.txt)
 
 | Name | Pattern | OneCode |
 | ------ | ------ | ------ |
@@ -118,22 +118,22 @@ The folder `html` contains files which compose the results web interface. To vis
 
 ### Configuration files :
 
-#### `config.txt` 
+#### [`config.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/config.txt) 
 
 File containing all parameters used in the workflow.
 
-#### `patterns.txt` 
+#### [`conf/patterns.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/patterns.txt) 
 
 File describing all motifs searched in fasta sequences with fuzzpro with the folowing informations :
 - Name : pattern name 
 - Pattern : pattern definition in [PROSITE pattern notation](https://en.wikipedia.org/wiki/Sequence_motif#Pattern_description_notations)
-- OneCode : pattern ONE LETTER code. This code will be used to define the global metaPattern identified with by workflow (see $GlobalPattern and $patternsToReport parameters in config.txt file).
+- OneCode : pattern ONE LETTER code. This code will be used to define the global metaPattern identified with by workflow (see `GlobalPattern` and `patternsToReport` parameters in [`config.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/config.txt) file).
 
 _Notes :
 - the file header is mandatory
 - all fields are mandatory_
 
-#### `genomes.txt
+#### [`genomes.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/genomes.txt)
 
 File describing all genomes in which patterns and the metapattern will be searched. Each genome is described by the folowing informations :
 - Name : Genome Name 
@@ -145,15 +145,15 @@ File describing all genomes in which patterns and the metapattern will be search
 
  #### Step 1.1: run FuzzPro on genomes
 
-This step launch FuzzPro to identify each pattern (defined in `patterns.txt`) in each genome (defined in `genomes.txt`)
+This step launch FuzzPro to identify each pattern (defined in [`conf/patterns.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/patterns.txt)) in each genome (defined in [`genomes.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/genomes.txt))
 
-- script :  [`step1.1_run_FuzzPro_on_genomes.sh`](`sh/step1.1_run_FuzzPro_on_genomes.sh`)  
+- script :  [`step1.1_run_FuzzPro_on_genomes.sh`](https://github.com/SmartBioInf/COSP/tree/main/sh/step1.1_run_FuzzPro_on_genomes.sh)  
 - process location : local|cluster
 
 ##### Prerequises :
 
 - individual sequences patterns described in `patterns.txt` configuration file
-- genomes fasta files described in `genomes.txt` configuration file and located in `Genomes_folder`
+- genomes fasta files described in [`genomes.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/genomes.txt) configuration file and located in `Genomes_folder`
 - fuzzPro executable location defined in `fuzzPro_bin`
 
 ##### Options : 
@@ -169,7 +169,7 @@ Output files are located in `fuzzPro_folder`, with the folowing nomenclature :
 
 This step will convert FuzzPro results in EMBOSS SeqTable format to custom tsv files. These tabulate files will contain only informations needed for next step in a more convenient format to manipulate.
 
-- script : [`step1.2_convert_FuzzPro_results_to_tsv.sh`](`sh/step1.2_convert_FuzzPro_results_to_tsv.sh`)
+- script : [`step1.2_convert_FuzzPro_results_to_tsv.sh`](https://github.com/SmartBioInf/COSP/tree/main/sh/step1.2_convert_FuzzPro_results_to_tsv.sh)
 - process location : local
 
 ##### Prerequises :
@@ -177,7 +177,7 @@ This step will convert FuzzPro results in EMBOSS SeqTable format to custom tsv f
 * individual patterns described in $Conf_patterns configuration file
 * genomes described in `Conf_genomes` configuration file 
 * output files from step1.
-* shell script [`convert_EMBOSS_SeqTable_to_custom_tsv_format.sh`](`sh/convert_EMBOSS_SeqTable_to_custom_tsv_format.sh`) located in `sh_folder`.
+* shell script [`convert_EMBOSS_SeqTable_to_custom_tsv_format.sh`](https://github.com/SmartBioInf/COSP/tree/main/sh/convert_EMBOSS_SeqTable_to_custom_tsv_format.sh) located in `sh_folder`.
 
 ##### Options : 
 
@@ -202,13 +202,13 @@ Results files contains one line per pattern hit per genome. Each line is structu
 
 This step will convert genome fasta files in tabulate format.
 
-- script : [step1.3_convert_genomes_fasta_files_to_tsv.sh](sh/step1.3_convert_genomes_fasta_files_to_tsv.sh)
+- script : [step1.3_convert_genomes_fasta_files_to_tsv.sh](https://github.com/SmartBioInf/COSP/tree/main/sh/step1.3_convert_genomes_fasta_files_to_tsv.sh)
 - process location : local
 
 ##### Prerequises :
 
 * genomes fasta files described in $Conf_genomes configuration file and located in `Genomes_folder`
-* shell script [convert_fasta_to_tabulate.sh](`sh/convert_fasta_to_tabulate.sh`) located in `sh_folder`.
+* shell script [convert_fasta_to_tabulate.sh](https://github.com/SmartBioInf/COSP/tree/main/sh/convert_fasta_to_tabulate.sh) located in `sh_folder`.
 
 ##### Options : 
 
@@ -226,7 +226,7 @@ Results files contains one line per genome sequence. Each line is structured in 
 
 This step will combine positions of each pattern to **identify the global pattern** on each genomes sequences. All sequences which carry at least one individual pattern to report will be reported.
 
-- script : [`step1.4_global_patterns_identification.sh`](sh/ step1.4_global_patterns_identification.sh)
+- script : [`step1.4_global_patterns_identification.sh`](https://github.com/SmartBioInf/COSP/tree/main/sh/ step1.4_global_patterns_identification.sh)
 - process location : local
 
 ##### Prerequises :
@@ -234,12 +234,12 @@ This step will combine positions of each pattern to **identify the global patter
 * genomes fasta files described in $Conf_genomes configuration file and located in `Genomes_folder`
 * individual patterns described in $Conf_patterns configuration file
 * output files from step1.3.
-* shell script [`analyse_patterns_globaly_and_create_resume_file`](`sh/analyse_patterns_globaly_and_create_resume_file`) located in `sh_folder`.
+* shell script [`analyse_patterns_globaly_and_create_resume_file`](https://github.com/SmartBioInf/COSP/tree/main/sh/analyse_patterns_globaly_and_create_resume_file) located in `sh_folder`.
 
 ##### Options : 
-Folowing options ca be modified in `config.txt` configuration file :
-- `GlobalPattern` : definition on the global pattern to identifiy. It consists of a sequence of individual patterns codes (defined in `patterns.txt` configuration file). 
-- `patternsToReport` : definition of the patterns whose presence is sufficient to report the sequence. It consists of a string of individual patterns codes (defined in `patterns.txt` configuration file).
+Folowing options ca be modified in [`config.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/config.txt) configuration file :
+- `GlobalPattern` : definition on the global pattern to identifiy. It consists of a sequence of individual patterns codes (defined in [`conf/patterns.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/patterns.txt) configuration file). 
+- `patternsToReport` : definition of the patterns whose presence is sufficient to report the sequence. It consists of a string of individual patterns codes (defined in [`conf/patterns.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/patterns.txt) configuration file).
 
 ##### Outputs :
 
@@ -261,19 +261,19 @@ Results files contains one line per reported genome sequence. Each line is struc
 
 This step will extract fasta sequences corresponding to reported sequences and run [MMseq2](https://github.com/soedinglab/MMseqs2) clustering on it. Then a multiple sequence alignement will be done on each cluster with [clustal Omega](http://www.clustal.org/omega/). 
 
-- script : [`step2.1_run_clustering.sh`](sh/step2.1_run_clustering.sh)
+- script : [`step2.1_run_clustering.sh`](https://github.com/SmartBioInf/COSP/tree/main/sh/step2.1_run_clustering.sh)
 - process location : local
 
 ##### Prerequises :
 
-* genomes fasta files described in `genomes.txt` configuration file and located in `Genomes_folder`
+* genomes fasta files described in [`genomes.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/genomes.txt) configuration file and located in `Genomes_folder`
 * output files from step1.4.
-* shell script [`create_clustal_file.sh`](`sh/create_clustal_file.sh`) located in $sh_folder.
+* shell script [`create_clustal_file.sh`](https://github.com/SmartBioInf/COSP/tree/main/sh/create_clustal_file.sh) located in $sh_folder.
 * conda environment set up for MMseq2
 * conda environment set up for clustal omega
 
 ##### Options : 
-Folowing options ca be modified in `config.txt` configuration file :
+Folowing options ca be modified in [`config.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/config.txt) configuration file :
 - `$condaEnvMMseq` : name of conda environment for MMseq2
 - `$mmseq2_clustering` : [MMseq2 clustering method](https://github.com/soedinglab/mmseqs2/wiki#clustering-databases-using-mmseqs-cluster-or-mmseqs-linclust) `cluster | linclust`. 
 - `$min_seq_id` : minimal sequence identity for clustering (MMseq2 --min-seq-id option) 
@@ -293,18 +293,18 @@ Folowing options ca be modified in `config.txt` configuration file :
 
 This step will convert MSA originaly in clustal format to html files with colorized pattern locations.
 
-- script : [`step2.2_run_mview.sh`](sh/step2.2_run_mview.sh)
+- script : [`step2.2_run_mview.sh`](https://github.com/SmartBioInf/COSP/tree/main/sh/step2.2_run_mview.sh)
 - process location : local
 
 ##### Prerequises :
 
 * output files from step2.1.
-* shell script [`create_clustal_file.sh`](`sh/create_clustal_file.sh`) located in `sh_folder`.
+* shell script [`create_clustal_file.sh`](https://github.com/SmartBioInf/COSP/tree/main/sh/create_clustal_file.sh) located in `sh_folder`.
 * [MView](http://desmid.github.io/mview/) software
 
 ##### Options :
 The definiton of patterns to colorize is specified directly in the script (-find option). You need to change it directly in the script.  
-Folowing options can be modified in `config.txt` configuration file :
+Folowing options can be modified in [`config.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/config.txt) configuration file :
 - `html_folder` : location of html files generated by MView
 
 ##### Outputs :
@@ -318,7 +318,7 @@ Folowing options can be modified in `config.txt` configuration file :
 
 This step will some global resume file containing all informations from previous steps. It will also assign a new id to each cluster and renames clusters files according to these new id.
 
-- script : [`sh/step3.1_add_clusters_to_global_results_file.sh`](sh/`sh/step3.1_add_clusters_to_global_results_file.sh`)
+- script : [`sh/step3.1_add_clusters_to_global_results_file.sh`](https://github.com/SmartBioInf/COSP/tree/main/sh/step3.1_add_clusters_to_global_results_file.sh)
 - process location : local
 
 #### Prerequises :
@@ -327,7 +327,7 @@ This step will some global resume file containing all informations from previous
 
 #### Options :
 
-Folowing options can be modified in `config.txt` configuration file :
+Folowing options can be modified in [`config.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/config.txt) configuration file :
 - `results_folder` : location of output result files
 
 #### Outputs :
