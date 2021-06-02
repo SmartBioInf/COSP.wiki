@@ -87,7 +87,7 @@ We want to display all sequences which contain at least one BVMO1 or BVMO2:
 
 Foreach genome, download the corresponding fasta file and put it in the `Genomes_folder` (`${Project}/genomes` by default).  
 
-#### 2.2 Describe genomes in [`genomes.txt`](#genomestxt) configuration file
+#### 2.2 Describe genomes in [`genomes.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/genomes.txt) file (see the [`genomes.txt`](#genomestxt) configuration file section for explainations)
 
 ### 3. Edit global `conf.txt` configuration file  
 
@@ -226,7 +226,7 @@ Results files contains one line per genome sequence. Each line is structured in 
 
 This step will combine positions of each pattern to **identify the global pattern** on each genomes sequences. All sequences which carry at least one individual pattern to report will be reported.
 
-- script : [`step1.4_global_patterns_identification.sh`](https://github.com/SmartBioInf/COSP/tree/main/sh/ step1.4_global_patterns_identification.sh)
+- script : [`step1.4_global_patterns_identification.sh`](https://github.com/SmartBioInf/COSP/tree/main/sh/)
 - process location : local
 
 ##### Prerequises :
@@ -234,7 +234,7 @@ This step will combine positions of each pattern to **identify the global patter
 * genomes fasta files described in $Conf_genomes configuration file and located in `Genomes_folder`
 * individual patterns described in $Conf_patterns configuration file
 * output files from step1.3.
-* shell script [`analyse_patterns_globaly_and_create_resume_file`](https://github.com/SmartBioInf/COSP/tree/main/sh/analyse_patterns_globaly_and_create_resume_file) located in `sh_folder`.
+* shell script [`analyse_patterns_globaly_and_create_resume_file.sh`](https://github.com/SmartBioInf/COSP/tree/main/sh/analyse_patterns_globaly_and_create_resume_file) located in `sh_folder`.
 
 ##### Options : 
 Folowing options ca be modified in [`config.txt`](https://github.com/SmartBioInf/COSP/tree/main/conf/config.txt) configuration file :
